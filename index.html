@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>รายวิชาสุขศึกษา ระดับมัธยมศึกษาตอนปลาย</title>
+    <style>
+        :root {
+            --primary: #2E7D32;
+            --secondary: #4CAF50;
+            --accent: #FFC107;
+            --light: #F1F8E9;
+            --dark: #1B5E20;
+            --text: #212121;
+            --text-light: #757575;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', 'Kanit', sans-serif;
+        }
+        
+        body {
+            background-color: #f5f5f5;
+            color: var(--text);
+            line-height: 1.6;
+        }
+        
+        header {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            padding: 2rem 1rem;
+            text-align: center;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+        
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        .subtitle {
+            font-size: 1.2rem;
+            opacity: 0.9;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 2rem auto;
+            padding: 0 1rem;
+        }
+        
+        .overview {
+            background-color: white;
+            border-radius: 10px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+        }
+        
+        .overview h2 {
+            color: var(--primary);
+            border-bottom: 2px solid var(--light);
+            padding-bottom: 0.5rem;
+            margin-bottom: 1rem;
+        }
+        
+        .grade-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+        
+        .grade-card {
+            background-color: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease;
+        }
+        
+        .grade-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .card-header {
+            padding: 1.5rem;
+            color: white;
+        }
+        
+        .m4 .card-header {
+            background-color: #2196F3;
+        }
+        
+        .m5 .card-header {
+            background-color: #FF9800;
+        }
+        
+        .m6 .card-header {
+            background-color: #9C27B0;
+        }
+        
+        .card-body {
+            padding: 1.5rem;
+        }
+        
+        .topics {
+            list-style-type: none;
+        }
+        
+        .topics li {
+            margin-bottom: 0.8rem;
+            padding-left: 1.5rem;
+            position: relative;
+        }
+        
+        .topics li:before {
+            content: "•";
+            color: var(--secondary);
+            font-weight: bold;
+            position: absolute;
+            left: 0;
+        }
+        
+        .details {
+            background-color: white;
+            border-radius: 10px;
+            padding: 2rem;
+            margin-top: 2rem;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+        }
+        
+        .grade-details {
+            display: none;
+            margin-top: 1.5rem;
+        }
+        
+        .grade-details.active {
+            display: block;
+        }
+        
+        .detail-section {
+            margin-bottom: 2rem;
+        }
+        
+        .detail-section h3 {
+            color: var(--primary);
+            margin-bottom: 1rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 1px solid var(--light);
+        }
+        
+        .resources {
+            background-color: var(--light);
+            border-radius: 10px;
+            padding: 2rem;
+            margin-top: 2rem;
+        }
+        
+        .resources h2 {
+            color: var(--primary);
+            margin-bottom: 1rem;
+        }
+        
+        .resource-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1rem;
+        }
+        
+        .resource-item {
+            background-color: white;
+            padding: 1rem;
+            border-radius: 5px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+        }
+        
+        footer {
+            background-color: var(--dark);
+            color: white;
+            text-align: center;
+            padding: 2rem 1rem;
+            margin-top: 3rem;
+        }
+        
+        .tab-buttons {
+            display: flex;
+            margin-bottom: 1rem;
+            border-bottom: 1px solid #ddd;
+        }
+        
+        .tab-button {
+            padding: 0.8rem 1.5rem;
+            background: none;
+            border: none;
+            cursor: pointer;
+            font-size: 1rem;
+            color: var(--text-light);
+            border-bottom: 3px solid transparent;
+            transition: all 0.3s;
+        }
+        
+        .tab-button.active {
+            color: var(--primary);
+            border-bottom: 3px solid var(--primary);
+            font-weight: bold;
+        }
+        
+        @media (max-width: 768px) {
+            .grade-cards {
+                grid-template-columns: 1fr;
+            }
+            
+            h1 {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>รายวิชาสุขศึกษา ระดับมัธยมศึกษาตอนปลาย</h1>
+        <p class="subtitle">หลักสูตรสุขศึกษา ม.4-ม.6 มุ่งพัฒนาทักษะชีวิตเพื่อการมีสุขภาพดีอย่างยั่งยืน ทั้งร่างกาย จิตใจ และสังคม</p>
+    </header>
+    
+    <div class="container">
+        <section class="overview">
+            <h2>ภาพรวมหลักสูตร</h2>
+            <p>หลักสูตรสุขศึกษาในระดับมัธยมศึกษาตอนปลาย มุ่งเน้นให้ผู้เรียนมีความรู้ ความเข้าใจ และสามารถปรับใช้ทักษะด้านสุขภาพเพื่อดำเนินชีวิตอย่างมีคุณภาพ มีความรับผิดชอบต่อตนเองและสังคม โดยครอบคลุม 3 ด้านหลักคือ:</p>
+            <ul class="topics">
+                <li>สุขภาพกาย</li>
+                <li>สุขภาพจิตและอารมณ์</li>
+                <li>พฤติกรรมสุขภาพและการใช้ชีวิต</li>
+            </ul>
+            <p>เนื้อหาถูกออกแบบให้สอดคล้องกับพัฒนาการในแต่ละช่วงชั้น พร้อมทั้งเพิ่มทักษะชีวิตที่จำเป็นสำหรับวัยรุ่น</p>
+        </section>
+        
+        <div class="tab-buttons">
+            <button class="tab-button active" onclick="showGrade('m4')">มัธยมศึกษาปีที่ 4</button>
+            <button class="tab-button" onclick="showGrade('m5')">มัธยมศึกษาปีที่ 5</button>
+            <button class="tab-button" onclick="showGrade('m6')">มัธยมศึกษาปีที่ 6</button>
+        </div>
+        
+        <section class="details">
+            <!-- ม.4 -->
+            <div id="m4" class="grade-details active">
+                <h2>สุขศึกษา ม.4: พัฒนาการและสัมพันธภาพทางเพศ</h2>
+                
+                <div class="detail-section">
+                    <h3>พัฒนาการของวัยรุ่น</h3>
+                    <ul class="topics">
+                        <li>การเปลี่ยนแปลงของฮอร์โมน: ฮอร์โมนเอสโตรเจน (หญิง) และเทสโทสเตอโรน (ชาย)</li>
+                        <li>Body Image และการยอมรับตนเอง: อิทธิพลของสื่อโซเชียลที่มีต่อ Body Image</li>
+                        <li>โรคการกินผิดปกติ (เช่น Anorexia, Bulimia) และการสร้าง Self-Esteem</li>
+                        <li>อารมณ์วัยรุ่น: การเข้าใจสาเหตุของอารมณ์แปรปรวน</li>
+                        <li>โรคซึมเศร้าในวัยรุ่นและการแยกแยะระหว่างอารมณ์ปกติและไม่ปกติ</li>
+                    </ul>
+                </div>
+                
+                <div class="detail-section">
+                    <h3>เพศศึกษาเบื้องต้น</h3>
+                    <ul class="topics">
+                        <li>ระบบสืบพันธุ์: หน้าที่และความสัมพันธ์ของอวัยวะสืบพันธุ์</li>
+                        <li>ปัญหาสุขภาพที่พบบ่อย (เช่น เชื้อราในช่องคลอด, ภาวะอัณฑะบิด)</li>
+                        <li>วัฏจักรประจำเดือนและภาวะเจริญพันธุ์: การคำนวณวันตกไข่</li>
+                        <li>อาการ PMS (Premenstrual Syndrome) และภาวะประจำเดือนมาไม่ปกติ</li>
+                        <li>การตั้งครรภ์: ขั้นตอนการปฏิสนธิและพัฒนาการของทารกในครรภ์</li>
+                        <li>ทางเลือกเมื่อตั้งครรภ์ไม่พร้อม</li>
+                    </ul>
+                </div>
+                
+                <div class="detail-section">
+                    <h3>ค่านิยมและพฤติกรรมทางเพศ</h3>
+                    <ul class="topics">
+                        <li>พฤติกรรมเสี่ยงและผลกระทบจากการมีเพศสัมพันธ์ที่ไม่ป้องกัน</li>
+                        <li>การล่วงละเมิดทางเพศ: รูปแบบและช่องทางรายงาน</li>
+                        <li>ความหลากหลายทางเพศ (LGBTQIA+): ความเข้าใจเกี่ยวกับเพศสภาพและรสนิยมทางเพศ</li>
+                        <li>การไม่เลือกปฏิบัติและเทคนิคการปฏิเสธอย่างสร้างสรรค์</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <!-- ม.5 -->
+            <div id="m5" class="grade-details">
+                <h2>สุขศึกษา ม.5: การปรับเปลี่ยนพฤติกรรมเพื่อสุขภาพยั่งยืน</h2>
+                
+                <div class="detail-section">
+                    <h3>การเจริญเติบโตและระบบร่างกาย</h3>
+                    <ul class="topics">
+                        <li>พัฒนาการสมองวัยรุ่น: สมองส่วน Prefrontal Cortex</li>
+                        <li>ระบบไหลเวียนเลือด: โรคที่เกี่ยวข้อง (ความดันโลหิตสูง, ไขมันในเลือดสูง)</li>
+                        <li>การออกกำลังกายแบบแอโรบิกเพื่อเสริมสร้างระบบไหลเวียนเลือด</li>
+                        <li>ระบบหายใจ: ผลกระทบจากมลพิษทางอากาศและโรคระบบหายใจ</li>
+                        <li>การฝึกหายใจลึกๆ เพื่อสุขภาพ</li>
+                    </ul>
+                </div>
+                
+                <div class="detail-section">
+                    <h3>สมรรถภาพทางกาย</h3>
+                    <ul class="topics">
+                        <li>องค์ประกอบ 5 ด้านของสมรรถภาพทางกาย</li>
+                        <li>หลัก FITT Principle สำหรับการออกกำลังกาย</li>
+                        <li>วิธีออกกำลังกายให้เหมาะสมกับวัย</li>
+                        <li>ประโยชน์ของการมีกิจกรรมทางกายสม่ำเสมอ</li>
+                    </ul>
+                </div>
+                
+                <div class="detail-section">
+                    <h3>เพศศึกษาที่รับผิดชอบ</h3>
+                    <ul class="topics">
+                        <li>โรคติดต่อทางเพศสัมพันธ์ (STIs): อาการ, การรักษา, และการป้องกัน</li>
+                        <li>การคุมกำเนิด: เปรียบเทียบวิธีต่างๆ ทั้งแบบชั่วคราวและแบบถาวร</li>
+                        <li>อัตราความสำเร็จและข้อดีข้อเสียของวิธีการคุมกำเนิดแต่ละแบบ</li>
+                    </ul>
+                </div>
+                
+                <div class="detail-section">
+                    <h3>ความปลอดภัยในชีวิตประจำวัน</h3>
+                    <ul class="topics">
+                        <li>ความเสี่ยงออนไลน์: Cyberbullying, การล่อลวงทางออนไลน์</li>
+                        <li>การปกป้องข้อมูลส่วนตัวบนโลกออนไลน์</li>
+                        <li>ยาเสพติด: ผลกระทบต่อสมองและร่างกาย</li>
+                        <li>สัญญาณเริ่มต้นของการติดยาและช่องทางขอความช่วยเหลือ</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <!-- ม.6 -->
+            <div id="m6" class="grade-details">
+                <h2>สุขศึกษา ม.6: พัฒนาพฤติกรรมและทักษะสุขภาพ</h2>
+                
+                <div class="detail-section">
+                    <h3>สุขภาพองค์รวม (Holistic Health)</h3>
+                    <ul class="topics">
+                        <li>มิติ 5 ด้านของสุขภาพ: กาย, จิต, สังคม, ปัญญา, จิตวิญญาณ</li>
+                        <li>โภชนาการ: สารอาหารหลักและจุลธาตุ</li>
+                        <li>การอ่านฉลากโภชนาการและโรคจากการกิน (NCDs)</li>
+                        <li>หลักการดูแลสุขภาพองค์รวม</li>
+                    </ul>
+                </div>
+                
+                <div class="detail-section">
+                    <h3>การจัดการอารมณ์และความเครียด</h3>
+                    <ul class="topics">
+                        <li>เทคนิคการผ่อนคลาย: การหายใจแบบ 4-7-8</li>
+                        <li>การฝึกสติ (Mindfulness) และการนั่งสมาธิแบบง่ายๆ</li>
+                        <li>การเขียนบันทึก (Journaling) เพื่อระบายความรู้สึก</li>
+                        <li>การประเมินความเครียดด้วยตัวเอง</li>
+                    </ul>
+                </div>
+                
+                <div class="detail-section">
+                    <h3>การสร้างนิสัยสุขภาพ</h3>
+                    <ul class="topics">
+                        <li>หลักการตั้งเป้าหมาย SMART ด้านสุขภาพ</li>
+                        <li>การติดตามพฤติกรรมสุขภาพด้วยแอปพลิเคชันหรือสมุดบันทึก</li>
+                        <li>การสร้างกิจวัตรประจำวันที่ส่งเสริมสุขภาพ</li>
+                    </ul>
+                </div>
+                
+                <div class="detail-section">
+                    <h3>จิตสำนึกสาธารณะ</h3>
+                    <ul class="topics">
+                        <li>สุขภาพกับสิ่งแวดล้อม: มลพิษทางอากาศและน้ำส่งผลต่อสุขภาพ</li>
+                        <li>การเลือกบริโภคอย่างยั่งยืน</li>
+                        <li>บทบาทในชุมชน: การเป็นอาสาสมัครด้านสุขภาพ</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+        
+        <section class="resources">
+            <h2>แหล่งเรียนรู้เพิ่มเติม</h2>
+            <div class="resource-list">
+                <div class="resource-item">
+                    <h3>กรมสุขภาพจิต</h3>
+                    <p>ข้อมูลเกี่ยวกับสุขภาพจิตและบริการให้คำปรึกษา</p>
+                </div>
+                <div class="resource-item">
+                    <h3>กรมควบคุมโรค</h3>
+                    <p>ข้อมูลเกี่ยวกับโรคและการป้องกัน</p>
+                </div>
+                <div class="resource-item">
+                    <h3>สำนักงานกองทุนสนับสนุนการสร้างเสริมสุขภาพ (สสส.)</h3>
+                    <p>ความรู้และกิจกรรมส่งเสริมสุขภาพ</p>
+                </div>
+                <div class="resource-item">
+                    <h3>สายด่วนสุขภาพจิต 1323</h3>
+                    <p>บริการให้คำปรึกษาด้านสุขภาพจิต</p>
+                </div>
+            </div>
+        </section>
+    </div>
+    
+    <footer>
+        <p>Thepbodintจัดทําโดยระดับมัธยมศืกษาปีที่4/4ในหัวข้อนวัตกรรมห้องเรื่องเว็บไซต์ในความรู้ระดับ ม ปลาย</p>
+        <p>เนื้อหาอ้างอิงจากหลักสูตรแกนกลางการศึกษาขั้นพื้นฐาน พุทธศักราช 2551</p>
+    </footer>
+    
+    <script>
+        function showGrade(grade) {
+            // ซ่อนเนื้อหาทั้งหมด
+            document.querySelectorAll('.grade-details').forEach(function(el) {
+                el.classList.remove('active');
+            });
+            
+            // ลบสถานะ active จากปุ่มทั้งหมด
+            document.querySelectorAll('.tab-button').forEach(function(btn) {
+                btn.classList.remove('active');
+            });
+            
+            // แสดงเนื้อหาของชั้นปีที่เลือก
+            document.getElementById(grade).classList.add('active');
+            
+            // ตั้งค่าปุ่มที่ถูกเลือกเป็น active
+            event.currentTarget.classList.add('active');
+        }
+    </script>
+</body>
+</html>
